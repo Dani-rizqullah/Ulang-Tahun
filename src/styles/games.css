@@ -1,0 +1,607 @@
+/* Wrapper umum mini-game */
+.game-stage {
+  width: 100%;
+  max-width: 560px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.game-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 6.8vw, 2.7rem);
+  font-weight: 500;
+  color: var(--text-color);
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.game-sub {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  max-width: 38ch;
+  margin-bottom: 22px;
+}
+
+.game-counter {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-color);
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid var(--rule-color);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 24px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+body:not([data-sky="malam"]) .game-counter {
+  background: rgba(255, 255, 255, 0.65);
+  border-color: rgba(36, 56, 68, 0.1);
+  color: rgba(36, 56, 68, 0.75);
+}
+
+/* =========================
+   GAME 1: Gosok Kado (Scratch Card)
+   ========================= */
+.scratch-wrap {
+  position: relative;
+  width: min(90vw, 356px);
+  height: 226px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    0 24px 54px rgba(36, 56, 68, 0.16),
+    0 4px 12px rgba(36, 56, 68, 0.08);
+  border: 1px solid rgba(36, 56, 68, 0.08);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  background: #fffdfb;
+}
+
+.scratch-secret {
+  position: absolute;
+  inset: 0;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(242, 213, 147, 0.25), transparent 55%),
+    radial-gradient(circle at 80% 85%, rgba(227, 167, 161, 0.2), transparent 55%),
+    #fffdfb;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.scratch-secret-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #b46d67;
+  margin-bottom: 10px;
+}
+
+.scratch-secret-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.32rem, 5vw, 1.56rem);
+  line-height: 1.38;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.scratch-secret-note {
+  font-size: 0.8rem;
+  color: rgba(36, 56, 68, 0.65);
+}
+
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  z-index: 2;
+  transition: opacity 0.65s ease;
+}
+
+.scratch-canvas:active {
+  cursor: grabbing;
+}
+
+.scratch-canvas.revealed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scratch-hint {
+  margin-top: 14px;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* =========================
+   GAME 2: Hubungkan Bintang
+   ========================= */
+.constellation-box {
+  position: relative;
+  width: min(92vw, 360px);
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  background: radial-gradient(circle at 50% 42%, rgba(47, 67, 91, 0.62) 0%, rgba(21, 34, 50, 0.78) 100%);
+  border: 1px solid rgba(246, 243, 238, 0.18);
+  box-shadow:
+    0 26px 60px rgba(8, 15, 24, 0.42),
+    inset 0 0 40px rgba(242, 213, 147, 0.06);
+  overflow: hidden;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.constellation-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.constellation-line {
+  stroke: #f2d593;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 6px rgba(242, 213, 147, 0.85));
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: draw-line 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes draw-line {
+  to { stroke-dashoffset: 0; }
+}
+
+.constellation-glow {
+  fill: rgba(242, 213, 147, 0.14);
+  stroke: rgba(242, 213, 147, 0.95);
+  stroke-width: 1.4;
+  opacity: 0;
+  animation: heart-glow 1.2s ease forwards;
+}
+
+@keyframes heart-glow {
+  0% { opacity: 0; transform: scale(0.96); transform-origin: center; }
+  60% { opacity: 1; }
+  100% { opacity: 0.92; transform: scale(1); transform-origin: center; }
+}
+
+.star-node {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(246, 243, 238, 0.35);
+  background: rgba(21, 34, 50, 0.72);
+  color: #f6f3ee;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.star-node.next {
+  border-color: var(--butter);
+  box-shadow: 0 0 0 0 rgba(242, 213, 147, 0.65);
+  animation: node-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes node-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(242, 213, 147, 0.55); }
+  70% { box-shadow: 0 0 0 11px rgba(242, 213, 147, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(242, 213, 147, 0); }
+}
+
+.star-node.linked {
+  background: var(--butter);
+  border-color: #fff6d6;
+  color: #1c2b3a;
+  box-shadow: 0 0 16px rgba(242, 213, 147, 0.9);
+  animation: none;
+  pointer-events: none;
+}
+
+.star-node.wrong {
+  animation: gentle-shake 0.32s ease;
+}
+
+.constellation-msg {
+  min-height: 44px;
+  max-width: 36ch;
+  margin-top: 18px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.45;
+  color: #f6f3ee;
+  opacity: 0.94;
+}
+
+body[data-sky="malam"] .btn-back {
+  color: rgba(246, 243, 238, 0.72);
+}
+
+body[data-sky="malam"] .btn-back:hover {
+  color: #fff;
+}
+
+body[data-sky="malam"] .btn-primary {
+  background: var(--butter);
+  color: #1c2b3a;
+}
+
+/* =========================
+   GAME 3: Seberapa Kenal Kita? (Kuis)
+   ========================= */
+.quiz-card {
+  width: 100%;
+  max-width: 440px;
+  background: #fffdfb;
+  border: 1px solid rgba(36, 56, 68, 0.08);
+  border-radius: 16px;
+  padding: 28px 24px;
+  box-shadow:
+    0 22px 54px rgba(36, 56, 68, 0.1),
+    0 4px 12px rgba(36, 56, 68, 0.04);
+  color: var(--ink);
+  animation: quiz-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes quiz-enter {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.quiz-progress {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.quiz-dot {
+  flex: 1;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(36, 56, 68, 0.12);
+  transition: background 0.35s ease;
+}
+
+.quiz-dot.active {
+  background: #b46d67;
+}
+
+.quiz-dot.done {
+  background: var(--ink);
+}
+
+.quiz-question {
+  font-family: var(--font-serif);
+  font-size: clamp(1.38rem, 5vw, 1.62rem);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quiz-opt {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(36, 56, 68, 0.14);
+  background: #faf7f2;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.quiz-opt:hover:not(:disabled) {
+  background: #f3ece2;
+  border-color: rgba(36, 56, 68, 0.3);
+  transform: translateX(3px);
+}
+
+.quiz-opt.selected-good {
+  background: #edf5ef;
+  border-color: #6f9e7f;
+  color: #21402c;
+}
+
+.quiz-opt.selected-soft {
+  background: #f9efed;
+  border-color: #c98f88;
+  color: #5d2f2a;
+}
+
+.quiz-opt:disabled {
+  cursor: default;
+}
+
+.quiz-feedback {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(36, 56, 68, 0.1);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.12rem;
+  line-height: 1.5;
+  color: var(--ink);
+  animation: quiz-enter 0.35s ease;
+}
+
+.quiz-card-actions {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+}
+
+/* =========================
+   GAME 4: Puzzle Drag & Drop Berantakan
+   ========================= */
+.dnd-stage {
+  position: relative;
+  width: min(92vw, 340px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dnd-board-frame {
+  width: 100%;
+  max-width: 288px;
+  aspect-ratio: 1 / 1;
+  padding: 8px;
+  border-radius: 16px;
+  background: #fffdfb;
+  border: 1px solid rgba(36, 56, 68, 0.08);
+  box-shadow:
+    0 20px 46px rgba(36, 56, 68, 0.13),
+    0 4px 12px rgba(36, 56, 68, 0.05);
+}
+
+.dnd-board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 5px;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: gap 0.45s ease;
+}
+
+.dnd-board.is-solved {
+  gap: 0;
+}
+
+.dnd-slot {
+  position: relative;
+  border-radius: 7px;
+  background: rgba(36, 56, 68, 0.04);
+  border: 1.5px dashed rgba(36, 56, 68, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: rgba(36, 56, 68, 0.24);
+  transition: border-color 0.2s ease, background 0.2s ease, border-radius 0.4s ease;
+}
+
+.dnd-slot.is-hovered {
+  border-color: #c9973b;
+  background: rgba(242, 213, 147, 0.22);
+}
+
+.dnd-slot.is-filled {
+  border-color: transparent;
+  background: transparent;
+}
+
+.dnd-board.is-solved .dnd-slot {
+  border-radius: 0;
+}
+
+.dnd-tray {
+  position: relative;
+  width: 100%;
+  height: 196px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px dashed rgba(36, 56, 68, 0.14);
+  transition: opacity 0.4s ease, height 0.4s ease, padding 0.4s ease;
+}
+
+.dnd-tray.is-empty {
+  opacity: 0.4;
+  height: 64px;
+}
+
+.dnd-piece {
+  position: absolute;
+  width: 82px;
+  height: 82px;
+  border: none;
+  border-radius: 8px;
+  padding: 0;
+  background-color: #e4d4c5;
+  background-repeat: no-repeat;
+  background-size: 300% 300%;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.65),
+    0 10px 22px rgba(36, 56, 68, 0.16);
+  cursor: grab;
+  touch-action: none;
+  transform: rotate(var(--tilt, 0deg));
+  transition:
+    left 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    border-radius 0.4s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(36, 56, 68, 0.72);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  z-index: 4;
+}
+
+.dnd-piece.has-photo .dnd-piece-num {
+  position: absolute;
+  bottom: 4px;
+  right: 5px;
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(21, 34, 50, 0.58);
+  color: #fff;
+  transition: opacity 0.25s ease;
+}
+
+.dnd-piece.is-dragging {
+  cursor: grabbing;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  transform: rotate(0deg) scale(1.08);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.85),
+    0 22px 38px rgba(36, 56, 68, 0.28);
+  z-index: 50;
+}
+
+.dnd-piece.is-snapped {
+  width: 100%;
+  height: 100%;
+  left: 0 !important;
+  top: 0 !important;
+  position: absolute;
+  cursor: default;
+  transform: rotate(0deg) scale(1);
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  animation: piece-snap-pop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+}
+
+.dnd-piece.is-snapped .dnd-piece-num {
+  opacity: 0;
+}
+
+.dnd-board.is-solved .dnd-piece.is-snapped {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@keyframes piece-snap-pop {
+  0% { transform: scale(1.1); }
+  60% { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+
+.puzzle-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.btn-soft {
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(36, 56, 68, 0.16);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.18s ease;
+}
+
+.btn-soft:hover {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.btn-soft:active {
+  transform: scale(0.96);
+}
+
+.puzzle-msg {
+  min-height: 24px;
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .constellation-line,
+  .constellation-glow,
+  .star-node.next,
+  .quiz-card,
+  .quiz-feedback,
+  .dnd-piece.is-snapped {
+    animation: none;
+  }
+  .constellation-line {
+    stroke-dashoffset: 0;
+  }
+  .constellation-glow {
+    opacity: 0.9;
+  }
+  .dnd-piece {
+    transition-duration: 0.01ms;
+  }
+}

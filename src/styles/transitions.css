@@ -1,0 +1,94 @@
+/* Transisi terarah antar section */
+.story-section {
+  will-change: opacity, transform;
+}
+
+.section-exit-forward {
+  animation: exit-forward 0.42s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.section-enter-forward {
+  animation: enter-forward 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.section-exit-back {
+  animation: exit-back 0.42s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.section-enter-back {
+  animation: enter-back 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes exit-forward {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.985);
+  }
+}
+
+@keyframes enter-forward {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes exit-back {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+  }
+}
+
+@keyframes enter-back {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Link tombol kembali yang halus */
+.btn-back {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 10px 14px;
+  min-height: 40px;
+  transition: color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-back:hover {
+  color: var(--ink);
+  transform: translateX(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-exit-forward,
+  .section-enter-forward,
+  .section-exit-back,
+  .section-enter-back {
+    animation-duration: 0.01ms;
+  }
+}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:title" content="Langit untuk Kamu" />
+  <meta property="og:description" content="Ada sesuatu yang sedang menunggu kamu." />
+  <meta property="og:image" content="/assets/og-image.jpg" />
+  <title>Langit untuk Kamu</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body data-sky="malam">
+  <!-- Ambient Background Layer -->
+  <div id="ambient-layer" class="ambient-layer" aria-hidden="true">
+    <div id="stars-container" class="stars-container"></div>
+
+    <div class="moon-wrap">
+      <div class="moon-halo"></div>
+      <div class="moon"></div>
+    </div>
+
+    <div class="cloud-layer cloud-layer-1">
+      <svg viewBox="0 0 260 90" fill="none">
+        <path d="M26 70C12 70 2 60 2 48C2 37 11 28 22 28C26 14 39 4 55 4C72 4 86 15 90 30C95 27 101 25 108 25C124 25 137 37 138 52C149 52 158 60 158 70H26Z" fill="rgba(255,255,255,0.12)"/>
+      </svg>
+    </div>
+    <div class="cloud-layer cloud-layer-2">
+      <svg viewBox="0 0 320 100" fill="none">
+        <path d="M36 82C16 82 2 70 2 55C2 42 13 31 28 30C34 14 51 2 72 2C93 2 111 16 116 35C122 31 130 29 138 29C156 29 171 42 173 59C186 59 196 69 196 82H36Z" fill="rgba(255,255,255,0.08)"/>
+      </svg>
+    </div>
+
+    <div id="bokeh-container" class="bokeh-container"></div>
+
+    <div class="landscape">
+      <svg class="hills" viewBox="0 0 1440 280" preserveAspectRatio="none">
+        <path d="M0,180 C240,120 480,210 760,150 C1020,95 1240,165 1440,130 L1440,280 L0,280 Z" fill="rgba(22, 34, 52, 0.55)"/>
+        <path d="M0,210 C320,150 580,235 900,175 C1150,128 1310,195 1440,170 L1440,280 L0,280 Z" fill="rgba(16, 26, 40, 0.78)"/>
+        <path d="M0,235 C220,200 460,255 720,225 C980,195 1220,245 1440,215 L1440,280 L0,280 Z" fill="#0f1928"/>
+        <path d="M110,222 L122,182 L134,222 Z M132,226 L142,194 L152,226 Z M88,225 L97,196 L106,225 Z" fill="#0d1522"/>
+        <path d="M1260,228 L1272,186 L1284,228 Z M1284,232 L1295,198 L1306,232 Z" fill="#0d1522"/>
+        <rect x="1182" y="198" width="38" height="28" rx="2" fill="#0c1420"/>
+        <polygon points="1176,200 1201,178 1226,200" fill="#0a111c"/>
+        <rect x="1195" y="208" width="12" height="10" rx="1.5" fill="#f3d68f" class="house-window"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Header Floating (Aktif setelah 00.00 WIB) -->
+  <header id="app-header" class="app-header" hidden>
+    <div class="progress-stars" aria-label="Progres permainan">
+      <span class="star-badge" data-game="balloons" title="Balon">★</span>
+      <span class="star-badge" data-game="cards" title="Kartu">★</span>
+      <span class="star-badge" data-game="jar" title="Toples">★</span>
+    </div>
+    <button id="music-toggle" class="icon-btn" type="button" aria-label="Putar atau jeda musik">
+      <span id="music-icon">♪</span>
+    </button>
+  </header>
+
+  <main id="app">
+    <!-- 1. MALAM: Editorial Countdown -->
+    <section id="hitung-mundur" class="story-section" data-sky="malam">
+      <div class="hero-stage center-text">
+        <p class="eyebrow">23 Desember 2026 · 00.00 WIB</p>
+        <h1 class="hero-title">Langit untuk <em data-nama></em></h1>
+        <p id="countdown-subtitle" class="hero-subtitle"></p>
+
+        <div class="countdown-rule" aria-hidden="true"></div>
+
+        <div class="countdown-strip" role="timer" aria-live="polite">
+          <div class="time-unit">
+            <span id="cd-days" class="time-value">00</span>
+            <small class="time-label">Hari</small>
+          </div>
+          <span class="time-sep">:</span>
+          <div class="time-unit">
+            <span id="cd-hours" class="time-value">00</span>
+            <small class="time-label">Jam</small>
+          </div>
+          <span class="time-sep">:</span>
+          <div class="time-unit">
+            <span id="cd-minutes" class="time-value">00</span>
+            <small class="time-label">Menit</small>
+          </div>
+          <span class="time-sep">:</span>
+          <div class="time-unit">
+            <span id="cd-seconds" class="time-value time-value-sec">00</span>
+            <small class="time-label">Detik</small>
+          </div>
+        </div>
+
+        <div class="countdown-rule" aria-hidden="true"></div>
+
+        <div id="gimmick-slot"></div>
+      </div>
+    </section>
+
+    <!-- 2. FAJAR: Amplop -->
+    <section id="amplop" class="story-section" data-sky="fajar" hidden></section>
+
+    <!-- 3. PAGI: Cerita, Galeri, Mini-Games, Kue -->
+    <section id="surat" class="story-section" data-sky="pagi" hidden></section>
+    <section id="hari-bersama" class="story-section" data-sky="pagi" hidden></section>
+    <section id="galeri" class="story-section" data-sky="pagi" hidden></section>
+    <section id="balon" class="story-section" data-sky="pagi" hidden></section>
+    <section id="kartu" class="story-section" data-sky="pagi" hidden></section>
+    <section id="toples" class="story-section" data-sky="pagi" hidden></section>
+    <section id="surat-terakhir" class="story-section" data-sky="pagi" hidden></section>
+    <section id="kue" class="story-section" data-sky="pagi" hidden></section>
+
+    <!-- 4. SENJA: Kupon, Buka Saat, Penutup -->
+    <section id="kupon" class="story-section" data-sky="senja" hidden></section>
+    <section id="buka-saat" class="story-section" data-sky="senja" hidden></section>
+    <section id="penutup" class="story-section" data-sky="senja" hidden></section>
+  </main>
+
+  <!-- Floating Extras -->
+  <div id="floating-extras" class="floating-extras" hidden>
+    <button id="btn-kangen" class="btn-floating" type="button">Kangen kamu</button>
+    <div id="cat-companion" class="cat-companion" aria-live="polite">
+      <div id="cat-bubble" class="cat-bubble" hidden></div>
+      <button id="cat-btn" class="cat-btn" type="button" aria-label="Pesan">
+        <span class="cat-face">•</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Dialog Zoom Foto & Konfirmasi Kupon -->
+  <dialog id="photo-dialog" class="modal-dialog">
+    <button id="photo-dialog-close" class="modal-close" type="button" aria-label="Tutup">×</button>
+    <img id="photo-dialog-img" src="" alt="" />
+    <p id="photo-dialog-caption"></p>
+  </dialog>
+
+  <dialog id="coupon-dialog" class="modal-dialog">
+    <h3 class="modal-title">Pakai kupon ini sekarang?</h3>
+    <p id="coupon-dialog-text"></p>
+    <div class="modal-actions">
+      <button id="coupon-cancel" class="btn-secondary" type="button">Nanti dulu</button>
+      <button id="coupon-confirm" class="btn-primary" type="button">Ya, pakai</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
