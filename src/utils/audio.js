@@ -357,7 +357,6 @@ export function mountAudioPicker() {
       <div class="audio-picker-title">Suasana Audio</div>
       <button type="button" class="audio-opt-btn" data-audio-mode="musicbox">♪ Kotak Musik Lembut</button>
       <button type="button" class="audio-opt-btn" data-audio-mode="ambient">✦ Lagu Malam Hangat</button>
-      <button type="button" class="audio-opt-btn" data-audio-mode="mp3">♫ Musik Pilihan (MP3)</button>
       <button type="button" class="audio-opt-btn" data-audio-mode="guitar1">🎸 Gitar 1</button>
       <button type="button" class="audio-opt-btn" data-audio-mode="guitar2">🎸 Gitar 2</button>
       <button type="button" class="audio-opt-btn" data-audio-mode="piano">🎹 Piano</button>
