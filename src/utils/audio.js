@@ -3,6 +3,7 @@ import { CONFIG } from "../config.js";
 const STORAGE_KEY = "audio_choice_v1";
 
 let htmlAudio = null;
+let currentAudioSrc = "";
 let audioCtx = null;
 let isPlaying = false;
 let melodyTimer = null;
@@ -159,17 +160,26 @@ function startAmbientNight() {
   twinkleLoop();
 }
 
-function startMp3() {
+function playMp3Track(src, fallbackMode = "musicbox") {
   stopSynth();
-  if (!htmlAudio) {
-    htmlAudio = new Audio(CONFIG.audio?.musik || "/assets/audio/musik.mp3");
+  if (!src) {
+    setAudioMode(fallbackMode);
+    return;
+  }
+
+  if (!htmlAudio || currentAudioSrc !== src) {
+    stopMp3();
+    htmlAudio = new Audio(src);
     htmlAudio.loop = true;
     htmlAudio.volume = 0.55;
+    currentAudioSrc = src;
   }
+
   htmlAudio.play().catch(() => {
-    currentMode = "musicbox";
+    currentMode = fallbackMode;
     saveMode(currentMode);
-    startMusicBox();
+    if (fallbackMode === "musicbox") startMusicBox();
+    else if (fallbackMode === "ambient") startAmbientNight();
     updatePickerUI();
   });
 }
@@ -197,9 +207,19 @@ export function setAudioMode(mode) {
     isPlaying = false;
   } else {
     isPlaying = true;
-    if (mode === "mp3") startMp3();
-    else if (mode === "musicbox") startMusicBox();
-    else if (mode === "ambient") startAmbientNight();
+    if (mode === "mp3") {
+      playMp3Track(CONFIG.audio?.musik || "/assets/audio/musik.mp3");
+    } else if (mode === "guitar1") {
+      playMp3Track(CONFIG.audio?.guitar1 || CONFIG.audio?.Guitar1 || "/assets/audio/guitar1.mp3");
+    } else if (mode === "guitar2") {
+      playMp3Track(CONFIG.audio?.guitar2 || CONFIG.audio?.Guitar2 || "/assets/audio/guitar2.mp3");
+    } else if (mode === "piano") {
+      playMp3Track(CONFIG.audio?.piano || CONFIG.audio?.Piano || "/assets/audio/piano.mp3");
+    } else if (mode === "musicbox") {
+      startMusicBox();
+    } else if (mode === "ambient") {
+      startAmbientNight();
+    }
   }
 
   updatePickerUI();
@@ -265,7 +285,7 @@ export function mountAudioPicker() {
         display: none;
         flex-direction: column;
         gap: 6px;
-        min-width: 186px;
+        min-width: 196px;
         padding: 10px;
         border-radius: 14px;
         background: rgba(255, 253, 251, 0.94);
@@ -338,6 +358,9 @@ export function mountAudioPicker() {
       <button type="button" class="audio-opt-btn" data-audio-mode="musicbox">♪ Kotak Musik Lembut</button>
       <button type="button" class="audio-opt-btn" data-audio-mode="ambient">✦ Lagu Malam Hangat</button>
       <button type="button" class="audio-opt-btn" data-audio-mode="mp3">♫ Musik Pilihan (MP3)</button>
+      <button type="button" class="audio-opt-btn" data-audio-mode="guitar1">🎸 Gitar 1</button>
+      <button type="button" class="audio-opt-btn" data-audio-mode="guitar2">🎸 Gitar 2</button>
+      <button type="button" class="audio-opt-btn" data-audio-mode="piano">🎹 Piano</button>
       <button type="button" class="audio-opt-btn" data-audio-mode="off">○ Hening</button>
     </div>
   `;
@@ -370,7 +393,6 @@ export function mountAudioPicker() {
   updatePickerUI();
 }
 
-// Pasang pemilih audio dengan aman saat DOM siap
 if (typeof document !== "undefined") {
   const safeMount = () => {
     try {

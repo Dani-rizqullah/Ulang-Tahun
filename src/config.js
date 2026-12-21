@@ -84,5 +84,8 @@ export const CONFIG = {
   audio: {
     musik: "/assets/audio/musik.mp3",
     suara: "/assets/audio/suara.mp3",
+    Guitar1: "/assets/audio/guitar1.mp3",
+    Guitar2: "/assets/audio/guitar2.mp3",
+    Piano: "/assets/audio/piano.mp3",
   },
 };
